@@ -7,6 +7,8 @@ const MessageField = () => {
     const getMessages = useMessageStore(state => state.getMessages)
     const handleSubmit = async (e) => {
         e.preventDefault()
+
+        if (e.target.content.value.trim().length === 0) return
         
         const message = {
             content: e.target.content.value

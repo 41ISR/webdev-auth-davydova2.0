@@ -39,9 +39,29 @@ const createMessage = async (message) => {
     return res
 }
 
+const deleteMessage = async (id) => {
+    const res = await apiInstance.delete(`/messages/${id}`)
+    return res
+}
+
+const likeMessage = async (id) => {
+    const res = await apiInstance.post(`/messages/${id}/like`)
+    return res
+}
+
+const reportMessage = async (id) => {
+    const res = await apiInstance.post(`/messages/${id}/report`)
+    return res
+}
+
+
+
 export const api = {
     registerUser,
     loginUser,
     getMessages,
-    createMessage
+    createMessage,
+    deleteMessage,
+    likeMessage,
+    reportMessage
 }

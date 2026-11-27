@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import Feed from "../components/Feed"
 import MessageField from "../components/MessageField"
 import { useUserStore } from "../store/useUserStore"
@@ -31,7 +31,7 @@ const Board = () => {
             {session && <MessageField />}
             {isLoading && <p>Загрузка...</p>}
             {error && !isLoading && <p className="error">{error}</p>}
-            {!error && !IsLoading && (
+            {!error && !isLoading && (
                 <Feed messages={messages} title="Последние сообщения" />
             )}
         </>
