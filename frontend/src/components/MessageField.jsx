@@ -1,8 +1,10 @@
 import { api } from '../api/api'
 import Button from './Button'
 import TextArea from './TextArea'
+import {useMessageStore} from '../store/useMessageStore'
 
 const MessageField = () => {
+    const getMessages = useMessageStore(state => state.getMessages)
     const handleSubmit = async (e) => {
         e.preventDefault()
         
@@ -12,6 +14,7 @@ const MessageField = () => {
         
         try {
             await api.createMessage(message)
+            await getMessages()
         } catch (error) {
             console.error(error)
         }
